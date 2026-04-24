@@ -1,0 +1,52 @@
+export default {
+  async fetch(request) {
+    const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FERD-X VIP PANEL</title>
+    <style>
+        body { background: #0d0d0d; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { width: 350px; background: #151515; border: 1px solid #ff3e3e; border-radius: 15px; padding: 20px; box-shadow: 0 0 20px rgba(255, 62, 62, 0.3); }
+        .header { text-align: center; color: #ff3e3e; font-size: 20px; font-weight: bold; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .feature-box { background: #1a1a1a; padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border: 1px solid #222; }
+        .btn-start { width: 100%; background: #ff3e3e; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; text-transform: uppercase; }
+        .btn-start:active { transform: scale(0.98); background: #cc0000; }
+        .console { background: #000; color: #2ecc71; font-family: monospace; font-size: 11px; height: 100px; margin-top: 15px; padding: 10px; border-radius: 5px; overflow-y: auto; border: 1px solid #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">『 𝐅𝐄𝐑𝐃-𝐗 𝐕𝐈𝐏 𝐕.𝟐 』</div>
+        
+        <div class="feature-box"><span>Magnetic Head 99%</span><input type="checkbox" id="mhead" checked></div>
+        <div class="feature-box"><span>Aim Lock Pro</span><input type="checkbox" id="alock"></div>
+        <div class="feature-box"><span>Anti-Ban System</span><input type="checkbox" checked disabled></div>
+        
+        <button class="btn-start" onclick="runInject()">Start Injecting</button>
+        
+        <div class="console" id="log">> System Ready...<br>> Welcome, Ferd VIP!</div>
+    </div>
+
+    <script>
+        function runInject() {
+            const log = document.getElementById('log');
+            log.innerHTML += "<br>> Authenticating Device...";
+            setTimeout(() => {
+                log.innerHTML += "<br>> Searching Game Process...";
+                setTimeout(() => {
+                    log.innerHTML += "<br>> <span style='color:cyan'>Script Injected Successfully!</span>";
+                    log.scrollTo(0, log.scrollHeight);
+                }, 1000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+    `;
+    return new Response(html, {
+      headers: { "Content-Type": "text/html;charset=UTF-8" },
+    });
+  }
+};
